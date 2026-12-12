@@ -17,14 +17,14 @@
   .wrap { max-width: 700px; margin: 0 auto; padding: 28px 16px 56px; }
   h1 { font-size: 34px; margin: 6px 0 2px; letter-spacing: .2px; }
   .tag { color: var(--muted); margin: 0 0 22px; line-height: 1.55; }
-  .hero-img { width: 100%; border-radius: 16px; border: 1px solid var(--line); margin: 4px 0 20px; display: block; }
+  .hero-img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); margin: 4px 0 20px; display: block; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 20px; }
   .card h2 { font-size: 19px; margin: 0 0 6px; }
   .card p.hint { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 0 0 12px; }
   .tabs { display:flex; gap:8px; margin-top: 4px; }
   .tabs button { flex:1; background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 700; }
   .tabs button.active { background: var(--sky); color:#04222f; border-color: var(--sky); }
-  button { background: var(--sky); color:#04222f; border:0; border-radius: 10px; padding: 12px 18px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  button { background: var(--sky); color:#04222f; border:0; border-radius: 10px; padding: 12px 18px; min-height: 44px; font-size: 15px; font-weight: 700; cursor: pointer; }
   button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 600; }
   button.danger { background: transparent; color:#ffb4ab; border: 1px solid #5b2b28; font-weight: 600; }
   button:disabled { opacity: .45; cursor: default; }
@@ -37,23 +37,24 @@
   .drop.drag { border-color: var(--sky); color: var(--soft); background:#0e2a3f; }
   .file-row { display:flex; gap:10px; align-items:center; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
   .file-row:first-child { border-top: 0; }
-  .fname { flex:1; overflow:hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fname { flex:1; min-width: 0; overflow:hidden; text-overflow: ellipsis; white-space: nowrap; }
   .fsize { color: var(--muted); white-space: nowrap; }
   .fprog { color: var(--soft); white-space: nowrap; min-width: 44px; text-align: right; }
-  .dl { color: var(--soft); font-weight: 700; white-space: nowrap; }
+  .dl { color: var(--soft); font-weight: 700; white-space: nowrap; display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px; }
   .empty { color: var(--muted); font-size: 14.5px; padding: 8px 0; }
   .total { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
-  .code-big { font-size: 44px; font-weight: 800; letter-spacing: .22em; text-align: center; margin: 8px 0 4px; color: var(--soft); }
+  .code-big { font-size: clamp(34px, 11vw, 44px); font-weight: 800; letter-spacing: .18em; text-align: center; margin: 8px 0 4px; color: var(--soft); }
   .share-box { display:none; margin-top: 16px; background:#081826; border:1px solid var(--line); border-radius: 12px; padding: 16px; text-align: center; }
   .share-box a { color: var(--soft); word-break: break-all; font-size: 14px; }
-  .qr-stage { background:#ffffff; border-radius: 16px; padding: 14px; margin: 14px auto 4px; width: 228px; display:flex; align-items:center; justify-content:center; min-height: 200px; }
+  .qr-stage { background:#ffffff; border-radius: 16px; padding: 14px; margin: 14px auto 4px; width: 228px; max-width: 100%; display:flex; align-items:center; justify-content:center; min-height: 200px; }
   .qr-stage canvas { max-width: 100%; height: auto; display:block; }
   .qr-stage .empty { color:#5a6b60; }
   .status { margin-top: 14px; font-size: 14px; color: var(--soft); }
-  .log { margin-top: 10px; background:#081826; border:1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.7; color: var(--muted); max-height: 150px; overflow-y: auto; }
+  .log { overflow-wrap: anywhere; margin-top: 10px; background:#081826; border:1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.7; color: var(--muted); max-height: 150px; overflow-y: auto; }
   .log:empty { display:none; }
   .foot { color: var(--muted); font-size: 13px; line-height: 1.6; margin-top: 30px; }
   a { color: var(--soft); }
+  .bangees-more a { display:inline-block; padding:10px 6px; }
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
