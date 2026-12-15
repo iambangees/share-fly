@@ -75,6 +75,17 @@ if (typeof module !== "undefined" && module.exports) {
 if (typeof window !== "undefined" && typeof document !== "undefined") {
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  var IC = window.ShareFlyIcons;
+  if (IC) IC.hydrate(document);
+  function icon(name, size) { return IC ? IC.icon(name, size || 18) : ""; }
+  function fileIconName(f) {
+    var t = (f && f.type) || "", n = ((f && f.name) || "").toLowerCase();
+    if (t.indexOf("image/") === 0 || /\.(png|jpe?g|gif|webp|svg|heic)$/.test(n)) return "image";
+    if (t.indexOf("video/") === 0 || /\.(mp4|mov|mkv|webm|avi)$/.test(n)) return "video";
+    if (t.indexOf("audio/") === 0 || /\.(mp3|wav|m4a|ogg|flac)$/.test(n)) return "music";
+    if (/\.(zip|rar|7z|tar|gz|apk)$/.test(n)) return "archive";
+    return "file";
+  }
   var peer = null, conn = null, role = null, myCode = "";
   var sendFiles = [];            // File[]
   var sendState = null;          // { index, sent, total }
@@ -91,7 +102,11 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     el.appendChild(div);
     el.scrollTop = el.scrollHeight;
   }
-  function setStatus(msg) { var el = $("connStatus"); if (el) el.textContent = msg; }
+  function setStatus(msg) {
+    var el = $("connStatusText"); if (el) el.textContent = msg;
+    var pill = $("connStatus");
+    if (pill) pill.classList.toggle("live", !/^(Not connected|Disconnected|Connection lost|Could not connect)$/.test(msg));
+  }
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
   async function keepAwake() {
@@ -159,7 +174,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     var el = $("sendList");
     el.innerHTML = "";
     if (!sendFiles.length) {
-      el.innerHTML = '<div class="empty">No files picked yet.</div>';
+      el.innerHTML = '<div class="empty">' + icon("folder", 26) + "<span>No files picked yet.</span></div>";
       $("btnSendCode").disabled = true;
       return;
     }
@@ -168,7 +183,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       total += f.size;
       var row = document.createElement("div");
       row.className = "file-row";
-      row.innerHTML = '<span class="fname"></span><span class="fsize"></span><span class="fprog"></span>';
+      row.innerHTML = '<span class="file-ic">' + icon(fileIconName(f), 18) + '</span><span class="fname"></span><span class="fsize"></span><span class="fprog"></span>';
       row.querySelector(".fname").textContent = f.name;
       row.querySelector(".fsize").textContent = fmtBytes(f.size);
       row.querySelector(".fprog").textContent = "";
@@ -191,6 +206,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     dropZone.addEventListener(ev, function (e) { e.preventDefault(); dropZone.classList.remove("drag"); });
   });
   dropZone.addEventListener("drop", function (e) { if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+  dropZone.addEventListener("click", function () { fileInput.click(); });
+  dropZone.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); } });
   $("btnClearFiles").onclick = function () { sendFiles = []; renderSendList(); $("sendTotal").textContent = ""; };
 
   function renderQR(text) {
@@ -224,6 +241,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       $("sendCode").textContent = myCode;
       $("sendLink").textContent = url;
       $("sendLink").href = url;
+      var shareText = "Share Fly code " + myCode + " — open this link on your device to receive my files: " + url;
+      $("btnShareWhatsApp").href = "https://wa.me/?text=" + encodeURIComponent(shareText);
+      $("btnShareTelegram").href = "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent("Share Fly code " + myCode + " — open this to receive my files");
       $("shareBox").style.display = "block";
       renderQR(url);
       setStatus("Waiting for the other device — share the code or QR");
@@ -255,12 +275,19 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
   };
 
   $("btnCopyCode").onclick = async function () {
-    try { await navigator.clipboard.writeText(myCode); $("btnCopyCode").textContent = "Copied ✓"; setTimeout(function () { $("btnCopyCode").textContent = "Copy code"; }, 1600); } catch (e) { log("Copy failed — long-press the code to copy it manually.", "err"); }
+    try { await navigator.clipboard.writeText(myCode); flashCopied($("btnCopyCode"), "Copy code"); } catch (e) { log("Copy failed — long-press the code to copy it manually.", "err"); }
   };
   $("btnCopyLink").onclick = async function () {
     var url = receiveUrl(location.origin, location.pathname, myCode);
-    try { await navigator.clipboard.writeText(url); $("btnCopyLink").textContent = "Copied ✓"; setTimeout(function () { $("btnCopyLink").textContent = "Copy link"; }, 1600); } catch (e) { log("Copy failed — long-press the link to copy it manually.", "err"); }
+    try { await navigator.clipboard.writeText(url); flashCopied($("btnCopyLink"), "Copy link"); } catch (e) { log("Copy failed — long-press the link to copy it manually.", "err"); }
   };
+  function flashCopied(btn, label) {
+    var lab = btn.querySelector(".btn-label");
+    btn.innerHTML = icon("check", 17) + '<span class="btn-label">Copied</span>';
+    setTimeout(function () {
+      btn.innerHTML = icon(label === "Copy code" ? "copy" : "link", 17) + '<span class="btn-label">' + label + "</span>";
+    }, 1600);
+  }
   $("btnNewCode").onclick = function () { endSession("Session ended — pick files again for a fresh code."); $("shareBox").style.display = "none"; };
 
   async function sendAllFiles() {
@@ -280,10 +307,10 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       }
       conn.send({ t: "done", i: i });
       var progDone = $("send-prog-" + i);
-      if (progDone) progDone.textContent = "Sent ✓";
+      if (progDone) { progDone.classList.add("done"); progDone.innerHTML = icon("checkCircle", 16) + "Sent"; }
       log("Sent " + f.name + " (" + fmtBytes(f.size) + ").", "ok");
     }
-    setStatus("All files sent ✓ — you can close this page now");
+    setStatus("All files sent — you can close this page now");
     log("All " + sendFiles.length + " file(s) sent. Nothing was stored anywhere.", "ok");
   }
 
@@ -291,12 +318,12 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
   function renderRecvList() {
     var el = $("recvList");
     el.innerHTML = "";
-    if (!recvFiles.length) { el.innerHTML = '<div class="empty">Nothing received yet.</div>'; return; }
+    if (!recvFiles.length) { el.innerHTML = '<div class="empty">' + icon("receiveTray", 26) + "<span>Nothing received yet.</span></div>"; return; }
     recvFiles.forEach(function (rf, i) {
       var row = document.createElement("div");
       row.className = "file-row";
-      var link = rf.url ? '<a class="dl" href="' + rf.url + '" download="' + rf.name.replace(/"/g, "") + '">Download</a>' : '<span class="fprog" id="recv-prog-' + i + '">0%</span>';
-      row.innerHTML = '<span class="fname"></span><span class="fsize"></span>' + link;
+      var link = rf.url ? '<a class="dl" href="' + rf.url + '" download="' + rf.name.replace(/"/g, "") + '">' + icon("download", 17) + "Download</a>" : '<span class="fprog" id="recv-prog-' + i + '">0%</span>';
+      row.innerHTML = '<span class="file-ic">' + icon(fileIconName(rf), 18) + '</span><span class="fname"></span><span class="fsize"></span>' + link;
       row.querySelector(".fname").textContent = rf.name;
       row.querySelector(".fsize").textContent = fmtBytes(rf.size);
       el.appendChild(row);
@@ -374,7 +401,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       renderRecvList();
       log("Received " + doneFile.name + " (" + fmtBytes(doneFile.size) + ") — tap Download to save it.", "ok");
       if (recvFiles.every(function (x) { return x.done; })) {
-        setStatus("All files received ✓ — tap Download on each to save them");
+        setStatus("All files received — tap Download on each to save them");
       }
     }
   }

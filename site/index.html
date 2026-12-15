@@ -11,50 +11,93 @@
 <meta property="og:image" content="banner.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-  :root { --bg:#0b1e2e; --card:#12293d; --line:#23465f; --text:#eef6fb; --muted:#9db8c8; --sky:#38bdf8; --sky-dk:#0284c7; --soft:#a5e3ff; }
+  :root { --bg:#0b1e2e; --card:rgba(18,41,61,.82); --line:#23465f; --text:#eef6fb; --muted:#9db8c8; --sky:#38bdf8; --sky-dk:#0284c7; --soft:#a5e3ff; --mint:#34d399; }
   * { box-sizing: border-box; }
-  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background:var(--bg); color:var(--text); }
-  .wrap { max-width: 700px; margin: 0 auto; padding: 28px 16px 56px; }
-  h1 { font-size: 34px; margin: 6px 0 2px; letter-spacing: .2px; }
-  .tag { color: var(--muted); margin: 0 0 22px; line-height: 1.55; }
-  .hero-img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); margin: 4px 0 20px; display: block; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 20px; }
-  .card h2 { font-size: 19px; margin: 0 0 6px; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--text);
+    background:
+      radial-gradient(560px 380px at 12% -6%, rgba(56,189,248,.30), transparent 62%),
+      radial-gradient(520px 360px at 96% 4%, rgba(52,211,153,.18), transparent 60%),
+      radial-gradient(700px 520px at 50% 115%, rgba(2,132,199,.22), transparent 62%),
+      var(--bg);
+    min-height:100vh; }
+  .wrap { max-width: 700px; margin: 0 auto; padding: 28px 16px 56px; animation: rise .45s ease both; }
+  @keyframes rise { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform:none; } }
+  .brand { display:flex; align-items:center; gap:14px; }
+  .brand-tile { flex:0 0 auto; width:58px; height:58px; border-radius:17px; display:grid; place-items:center; color:#04222f;
+    background: linear-gradient(140deg, #7dd3fc, var(--sky) 55%, var(--mint));
+    box-shadow: 0 12px 28px rgba(56,189,248,.35), inset 0 1px 0 rgba(255,255,255,.55); }
+  h1 { font-size: 34px; margin: 0; letter-spacing: .2px; line-height:1.1;
+    background: linear-gradient(92deg, #fff 20%, var(--soft) 62%, #6ee7b7); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .tag { color: var(--muted); margin: 14px 0 22px; line-height: 1.55; }
+  .hero-img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); margin: 4px 0 20px; display: block; box-shadow: 0 18px 40px rgba(0,0,0,.38); }
+  .card { background: var(--card); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin-top: 20px;
+    box-shadow: 0 16px 38px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.06); }
+  .card h2 { font-size: 19px; margin: 0 0 6px; display:flex; align-items:center; gap:10px; }
+  .h-tile { width:36px; height:36px; border-radius:11px; display:grid; place-items:center; color:var(--soft);
+    background: linear-gradient(145deg, rgba(56,189,248,.28), rgba(52,211,153,.16)); border:1px solid rgba(125,211,252,.35); }
   .card p.hint { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 0 0 12px; }
   .tabs { display:flex; gap:8px; margin-top: 4px; }
-  .tabs button { flex:1; background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 700; }
-  .tabs button.active { background: var(--sky); color:#04222f; border-color: var(--sky); }
-  button { background: var(--sky); color:#04222f; border:0; border-radius: 10px; padding: 12px 18px; min-height: 44px; font-size: 15px; font-weight: 700; cursor: pointer; }
-  button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 600; }
-  button.danger { background: transparent; color:#ffb4ab; border: 1px solid #5b2b28; font-weight: 600; }
+  .tabs button { flex:1; background: rgba(8,24,38,.55); color: var(--text); border: 1px solid var(--line); font-weight: 700; }
+  .tabs button.active { background: linear-gradient(135deg, #7dd3fc, var(--sky)); color:#04222f; border-color: transparent; box-shadow: 0 8px 22px rgba(56,189,248,.32); }
+  button { background: linear-gradient(135deg, #7dd3fc, var(--sky)); color:#04222f; border:0; border-radius: 12px; padding: 12px 18px; min-height: 44px;
+    font-size: 15px; font-weight: 700; cursor: pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    transition: transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease; }
+  button:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(56,189,248,.28); }
+  button:active:not(:disabled) { transform: translateY(0) scale(.985); }
+  button.ghost { background: rgba(8,24,38,.45); color: var(--text); border: 1px solid var(--line); font-weight: 600; box-shadow:none; }
+  button.ghost:hover:not(:disabled) { border-color: var(--sky); color: var(--soft); box-shadow:none; }
+  button.danger { background: transparent; color:#ffb4ab; border: 1px solid #5b2b28; font-weight: 600; box-shadow:none; }
+  button.danger:hover:not(:disabled) { border-color:#ff8a7a; box-shadow:none; }
   button:disabled { opacity: .45; cursor: default; }
+  button:focus-visible, a:focus-visible, .drop:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+  .ic { flex:0 0 auto; vertical-align:-3px; }
+  [data-icon] { display:inline-grid; place-items:center; }
   .row { display:flex; gap:10px; margin-top: 12px; flex-wrap: wrap; }
   label { display:block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 14px 0 6px; }
   label:first-of-type { margin-top: 0; }
-  input[type=text] { width:100%; background:#081826; color:var(--text); border:1px solid var(--line); border-radius:12px; padding: 13px 14px; font-size: 18px; font-family: inherit; letter-spacing:.18em; text-transform: uppercase; }
-  input:focus { outline: 2px solid var(--sky); border-color: transparent; }
-  .drop { border: 2px dashed var(--line); border-radius: 14px; padding: 26px 16px; text-align: center; color: var(--muted); line-height: 1.6; cursor: pointer; }
-  .drop.drag { border-color: var(--sky); color: var(--soft); background:#0e2a3f; }
+  input[type=text] { width:100%; background:#081826; color:var(--text); border:1px solid var(--line); border-radius:12px; padding: 13px 14px; font-size: 18px; font-family: inherit; letter-spacing:.18em; text-transform: uppercase; transition: border-color .16s ease, box-shadow .16s ease; }
+  input:focus { outline: none; border-color: var(--sky); box-shadow: 0 0 0 3px rgba(56,189,248,.28); }
+  .drop { border: 2px dashed var(--line); border-radius: 14px; padding: 26px 16px; text-align: center; color: var(--muted); line-height: 1.6; cursor: pointer; transition: border-color .16s ease, background .16s ease, color .16s ease; }
+  .drop:hover, .drop.drag { border-color: var(--sky); color: var(--soft); background:rgba(14,42,63,.75); }
+  .drop .drop-ic { display:grid; place-items:center; width:52px; height:52px; margin:0 auto 8px; border-radius:16px; color:var(--soft);
+    background: linear-gradient(145deg, rgba(56,189,248,.24), rgba(52,211,153,.14)); border:1px solid rgba(125,211,252,.32); }
   .file-row { display:flex; gap:10px; align-items:center; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
   .file-row:first-child { border-top: 0; }
+  .file-ic { flex:0 0 auto; width:34px; height:34px; border-radius:10px; display:grid; place-items:center; color:var(--soft);
+    background: rgba(56,189,248,.13); border:1px solid rgba(125,211,252,.26); }
   .fname { flex:1; min-width: 0; overflow:hidden; text-overflow: ellipsis; white-space: nowrap; }
   .fsize { color: var(--muted); white-space: nowrap; }
-  .fprog { color: var(--soft); white-space: nowrap; min-width: 44px; text-align: right; }
-  .dl { color: var(--soft); font-weight: 700; white-space: nowrap; display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px; }
-  .empty { color: var(--muted); font-size: 14.5px; padding: 8px 0; }
+  .fprog { color: var(--soft); white-space: nowrap; min-width: 44px; text-align: right; display:inline-flex; align-items:center; justify-content:flex-end; gap:4px; }
+  .fprog.done { color:#7ee2a8; font-weight:700; }
+  .dl { color: var(--soft); font-weight: 700; white-space: nowrap; display: inline-flex; align-items: center; gap:6px; min-height: 40px; padding: 0 4px; }
+  .empty { color: var(--muted); font-size: 14.5px; padding: 14px 8px; text-align:center; border:1px dashed var(--line); border-radius:12px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .empty .ic { color:#5f7f93; }
   .total { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
   .code-big { font-size: clamp(34px, 11vw, 44px); font-weight: 800; letter-spacing: .18em; text-align: center; margin: 8px 0 4px; color: var(--soft); }
-  .share-box { display:none; margin-top: 16px; background:#081826; border:1px solid var(--line); border-radius: 12px; padding: 16px; text-align: center; }
+  .share-box { display:none; margin-top: 16px; background:#081826; border:1px solid var(--line); border-radius: 14px; padding: 16px; text-align: center; animation: rise .35s ease both; }
   .share-box a { color: var(--soft); word-break: break-all; font-size: 14px; }
-  .qr-stage { background:#ffffff; border-radius: 16px; padding: 14px; margin: 14px auto 4px; width: 228px; max-width: 100%; display:flex; align-items:center; justify-content:center; min-height: 200px; }
+  .qr-stage { background:#ffffff; border-radius: 16px; padding: 14px; margin: 14px auto 4px; width: 228px; max-width: 100%; display:flex; align-items:center; justify-content:center; min-height: 200px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
   .qr-stage canvas { max-width: 100%; height: auto; display:block; }
-  .qr-stage .empty { color:#5a6b60; }
-  .status { margin-top: 14px; font-size: 14px; color: var(--soft); }
+  .qr-stage .empty { color:#5a6b60; border:0; }
+  .qr-cap { font-size:13px; color:var(--muted); margin-top:8px; display:flex; align-items:center; justify-content:center; gap:6px; }
+  .status { margin-top: 14px; font-size: 14px; color: var(--soft); display:inline-flex; align-items:center; gap:8px;
+    background: rgba(8,24,38,.55); border:1px solid var(--line); border-radius:999px; padding:7px 14px 7px 11px; }
+  .status .dot { width:9px; height:9px; border-radius:50%; background:#64748b; flex:0 0 auto; }
+  .status.live .dot { background:var(--mint); box-shadow:0 0 0 4px rgba(52,211,153,.22); animation:pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow:0 0 0 7px rgba(52,211,153,.06); } }
   .log { overflow-wrap: anywhere; margin-top: 10px; background:#081826; border:1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.7; color: var(--muted); max-height: 150px; overflow-y: auto; }
   .log:empty { display:none; }
   .foot { color: var(--muted); font-size: 13px; line-height: 1.6; margin-top: 30px; }
+  .foot .shield-line { display:flex; gap:8px; align-items:flex-start; }
+  .foot .shield-line .ic { color:var(--mint); margin-top:2px; }
   a { color: var(--soft); }
-  .bangees-more a { display:inline-block; padding:10px 6px; }
+  .bangees-more a { display:inline-flex; align-items:center; gap:8px; padding:10px 6px; }
+  .bangees-more a .ic { transition: transform .18s ease; }
+  .bangees-more a:hover .arr { transform: translateX(3px); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  }
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -63,60 +106,63 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>Share Fly ✈️</h1>
+  <div class="brand"><span class="brand-tile"><span data-icon="plane" data-size="30"></span></span><h1>Share Fly</h1></div>
   <p class="tag">Send files between your PC and your phone — without leaving the browser, without an app, without uploading them anywhere. Pick files on one device, type the code on the other, and they fly straight across.</p>
   <img class="hero-img" src="banner.png" alt="Share Fly — send files PC to phone, right in the browser">
 
   <div class="tabs">
-    <button id="btnTabSend" type="button" class="active">📤 Send files</button>
-    <button id="btnTabReceive" type="button">📥 Receive files</button>
+    <button id="btnTabSend" type="button" class="active"><span data-icon="sendTray" data-size="19"></span>Send files</button>
+    <button id="btnTabReceive" type="button"><span data-icon="receiveTray" data-size="19"></span>Receive files</button>
   </div>
-  <p class="status" id="connStatus">Not connected</p>
+  <p class="status" id="connStatus"><span class="dot"></span><span id="connStatusText">Not connected</span></p>
 
   <!-- SEND -->
   <div class="card" id="tabSend">
-    <h2>Send from this device</h2>
+    <h2><span class="h-tile"><span data-icon="sendTray" data-size="20"></span></span>Send from this device</h2>
     <p class="hint">Pick any files — photos, videos, documents, APKs, anything. They stay on this device until the other one connects.</p>
-    <div class="drop" id="dropZone">Tap to pick files, or drag &amp; drop them here<br><span style="font-size:13px">Multiple files are fine — they send one after another.</span></div>
+    <div class="drop" id="dropZone" tabindex="0" role="button" aria-label="Pick files to send"><span class="drop-ic"><span data-icon="folder" data-size="26"></span></span>Tap to pick files, or drag &amp; drop them here<br><span style="font-size:13px">Multiple files are fine — they send one after another.</span></div>
     <input type="file" id="fileInput" multiple style="display:none">
     <div class="row">
-      <button id="btnPick" type="button" class="ghost">Choose files</button>
-      <button id="btnClearFiles" type="button" class="ghost">Clear</button>
+      <button id="btnPick" type="button" class="ghost"><span data-icon="folder" data-size="18"></span>Choose files</button>
+      <button id="btnClearFiles" type="button" class="ghost"><span data-icon="trash" data-size="18"></span>Clear</button>
     </div>
     <div id="sendList" style="margin-top:10px"></div>
     <div class="total" id="sendTotal"></div>
-    <div class="row"><button id="btnSendCode" type="button" disabled>Get a share code</button></div>
+    <div class="row"><button id="btnSendCode" type="button" disabled><span data-icon="key" data-size="19"></span>Get a share code</button></div>
     <div class="share-box" id="shareBox">
       <div style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700">Your code — type it on the other device</div>
       <div class="code-big" id="sendCode">······</div>
       <div class="qr-stage" id="qrStage"><div class="empty">QR code…</div></div>
-      <div style="font-size:13px;color:var(--muted);margin-top:6px">…or scan this with the other device's camera — it opens this page with the code filled in.</div>
+      <div class="qr-cap"><span data-icon="qr" data-size="16"></span><span>…or scan this with the other device's camera — it opens this page with the code filled in.</span></div>
       <div style="margin-top:10px"><a id="sendLink" href="#" target="_blank" rel="noopener"></a></div>
       <div class="row" style="justify-content:center">
-        <button id="btnCopyCode" type="button" class="ghost">Copy code</button>
-        <button id="btnCopyLink" type="button" class="ghost">Copy link</button>
-        <button id="btnNewCode" type="button" class="ghost">New code</button>
+        <button id="btnCopyCode" type="button" class="ghost"><span data-icon="copy" data-size="17"></span><span class="btn-label">Copy code</span></button>
+        <button id="btnCopyLink" type="button" class="ghost"><span data-icon="link" data-size="17"></span><span class="btn-label">Copy link</span></button>
+        <button id="btnNewCode" type="button" class="ghost"><span data-icon="refresh" data-size="17"></span>New code</button>
+        <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener" style="text-decoration:none"><button type="button" class="ghost"><span data-icon="whatsapp" data-size="18"></span>WhatsApp</button></a>
+        <a id="btnShareTelegram" href="#" target="_blank" rel="noopener" style="text-decoration:none"><button type="button" class="ghost"><span data-icon="telegram" data-size="18"></span>Telegram</button></a>
       </div>
     </div>
   </div>
 
   <!-- RECEIVE -->
   <div class="card" id="tabReceive" style="display:none">
-    <h2>Receive on this device</h2>
+    <h2><span class="h-tile"><span data-icon="receiveTray" data-size="20"></span></span>Receive on this device</h2>
     <p class="hint">Get the 6-letter code from the sending device (or open the link / scan its QR — the code fills itself in), then connect.</p>
     <label for="recvCode">Share code</label>
     <input type="text" id="recvCode" maxlength="6" placeholder="ABC123" autocomplete="off" autocapitalize="characters" spellcheck="false">
-    <div class="row"><button id="btnReceive" type="button">Connect &amp; receive</button></div>
+    <div class="row"><button id="btnReceive" type="button"><span data-icon="wifi" data-size="19"></span>Connect &amp; receive</button></div>
     <div id="recvList" style="margin-top:10px"></div>
   </div>
 
-  <div class="row"><button id="btnEnd" type="button" class="danger" style="display:none">End session</button></div>
+  <div class="row"><button id="btnEnd" type="button" class="danger" style="display:none"><span data-icon="x" data-size="17"></span>End session</button></div>
   <div class="log" id="statusLog"></div>
 
-  <p class="foot"><strong>How it works, honestly:</strong> both devices open this page at the same time and connect with a code. Files travel directly browser-to-browser over WebRTC — no file ever touches a server, and nothing is stored anywhere. A free signalling service (PeerJS cloud) only introduces the two browsers. Keep both tabs open until the transfer finishes; the page asks your screen to stay awake while sending or receiving. Very large files work, but they take a while — the progress % is per file. On a strict office/school network the direct connection can be blocked; on home Wi-Fi and mobile data it normally just works. Works on PC, Android and iPhone, all in the browser.</p>
+  <p class="foot"><span class="shield-line"><span data-icon="shield" data-size="18"></span><span><strong>How it works, honestly:</strong> both devices open this page at the same time and connect with a code. Files travel directly browser-to-browser over WebRTC — no file ever touches a server, and nothing is stored anywhere. A free signalling service (PeerJS cloud) only introduces the two browsers. Keep both tabs open until the transfer finishes; the page asks your screen to stay awake while sending or receiving. Very large files work, but they take a while — the progress % is per file. On a strict office/school network the direct connection can be blocked; on home Wi-Fi and mobile data it normally just works. Works on PC, Android and iPhone, all in the browser.</span></span></p>
 
-<footer class="bangees-more" style="margin-top:44px;background:#081226;color:#e8eefc;padding:22px 16px 26px;text-align:center;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;"><nav style="font-size:15px;line-height:2;"><a href="https://iambangees.github.io/bangees-hub/" style="color:#cfe0ff;text-decoration:none;font-weight:600;">More projects by Bangees →</a></nav></footer>
+<footer class="bangees-more" style="margin-top:44px;background:#081226;color:#e8eefc;padding:22px 16px 26px;text-align:center;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;"><nav style="font-size:15px;line-height:2;"><a href="https://iambangees.github.io/bangees-hub/" style="color:#cfe0ff;text-decoration:none;font-weight:600;"><span data-icon="sparkles" data-size="17"></span>More projects by Bangees<span data-icon="arrowRight" data-size="16" class="arr"></span></a></nav></footer>
 </div>
+<script src="icons.js"></script>
 <script src="qrcode.min.js"></script>
 <script src="app.js"></script>
 </body>
