@@ -1,5 +1,5 @@
-const CACHE = "share-fly-pwa-v6";
-const ASSETS = ["./", "./index.html", "./app.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./banner.png", "./qrcode.min.js", "./peerjs.min.js"];
+const CACHE = "share-fly-pwa-v7";
+const ASSETS = ["./", "./index.html", "./app.js", "./icons.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./banner.png", "./qrcode.min.js", "./peerjs.min.js"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
