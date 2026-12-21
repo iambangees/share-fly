@@ -62,7 +62,7 @@ ok("icons.js loaded before app.js",
   html.indexOf("icons.js") > -1 && html.indexOf("icons.js") < html.indexOf("app.js"));
 ok("SW caches icons.js at v7", (() => {
   const sw = fs.readFileSync(path.join(__dirname, "site/sw.js"), "utf8");
-  return sw.includes("share-fly-pwa-v7") && sw.includes("./icons.js");
+  return sw.includes("share-fly-pwa-v8") && sw.includes("./icons.js");
 })());
 
 console.log("\n" + pass + "/" + (pass + fail) + " unit tests passed");
